@@ -9,4 +9,4 @@ build/
 .cxx
 local.properties
 target/
-infra/.env
+.env

@@ -1,0 +1,86 @@
+# Uso (na raiz do projeto; o .env ao lado deste arquivo é lido automaticamente):
+#   docker compose up -d
+# Sem o .env (ou sem DOCKER_USER/DOCKER_PASSWORD nele), o Compose para com erro.
+
+# Nome do projeto fixado em "infra" (pasta onde este arquivo ficava antes). Sem isso o Compose
+# usaria o nome da pasta atual e criaria volumes novos e vazios (treinamais_postgres_data etc.),
+# deixando de usar os dados já existentes em infra_postgres_data, infra_silo_data e infra_pgadmin_data.
+name: infra
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: treinamais-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-treinamais}
+      POSTGRES_USER: ${DOCKER_USER:?defina DOCKER_USER no .env (copie de .env.example)}
+      POSTGRES_PASSWORD: ${DOCKER_PASSWORD:?defina DOCKER_PASSWORD no .env (copie de .env.example)}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]  # $$ = variável do container
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - treinamais-network
+
+  # Interface web opcional para gerenciar o banco
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: treinamais-pgadmin
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${DOCKER_USER:?defina DOCKER_USER no .env (copie de .env.example)}@treinamais.com
+      PGADMIN_DEFAULT_PASSWORD: ${DOCKER_PASSWORD:?defina DOCKER_PASSWORD no .env (copie de .env.example)}
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks:
+      - treinamais-network
+
+  # Armazenamento de objetos (compatível com S3) para as fotos de progresso dos alunos.
+  # O PostgreSQL guarda apenas os metadados (tabela fotosaluno); os arquivos ficam aqui.
+  # Silo é um fork mantido do MinIO (o MinIO deixou de publicar imagens Docker da edição
+  # community). Ele continua lendo as variáveis MINIO_* e usa as mesmas portas.
+  silo:
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    container_name: treinamais-silo
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${DOCKER_USER:?defina DOCKER_USER no .env (copie de .env.example)}
+      MINIO_ROOT_PASSWORD: ${DOCKER_PASSWORD:?defina DOCKER_PASSWORD no .env (copie de .env.example)} # exige no mínimo 8 caracteres
+    ports:
+      - "${SILO_PORT:-9000}:9000"          # API S3 (usada pelo backend)
+      - "${SILO_CONSOLE_PORT:-9001}:9001"  # Console web
+    volumes:
+      - silo_data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - treinamais-network
+
+volumes:
+  postgres_data:
+    driver: local
+  pgadmin_data:
+    driver: local
+  silo_data:
+    driver: local
+
+networks:
+  treinamais-network:
+    driver: bridge

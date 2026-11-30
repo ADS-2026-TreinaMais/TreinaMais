@@ -23,6 +23,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -67,76 +68,38 @@
                         android:textColor="#4CAF50" />
                 </LinearLayout>
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2">
+                <!-- Perfil (sempre visível) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnProfPerfil"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Perfil"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/pessoa"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
-                    <androidx.constraintlayout.helper.widget.Flow
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:constraint_referenced_ids="btnRenovarSessao,btnVerificarStatus,btnProfPerfil,btnProfLogout,btnGerenciarAtribuicoes"
-                        app:flow_horizontalGap="4dp"
-                        app:flow_maxElementsWrap="2"
-                        app:flow_wrapMode="aligned"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnRenovarSessao"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="RENOVAR SESSÃO"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteY="182dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnVerificarStatus"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="TESTAR /ME"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteY="182dp" />
-
-                    <Button
-                        android:id="@+id/btnProfPerfil"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="PERFIL"
-                        android:textStyle="bold"
-                        app:cornerRadius="6dp"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteX="269dp" />
-
-                    <Button
-                        android:id="@+id/btnProfLogout"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="SAIR"
-                        android:textStyle="bold"
-                        app:cornerRadius="6dp"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteX="171dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnGerenciarAtribuicoes"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:minWidth="120dp"
-                        android:singleLine="true"
-                        android:paddingStart="4dp"
-                        android:paddingEnd="4dp"
-                        android:text="ATRIBUIÇÕES"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        app:cornerRadius="6dp"
-                        tools:ignore="HardcodedText" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- Menu de opções (⋮): Atribuições, Renovar sessão, Testar /me, Sair -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenuProf"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Mais opções"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/ic_more_vert"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="36dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
             </LinearLayout>
 

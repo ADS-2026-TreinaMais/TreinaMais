@@ -2,6 +2,20 @@
 <!-- Menu de opções (⋮) do cabeçalho dos painéis do aluno e do professor -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Só no painel do professor (o painel do aluno oculta este grupo) -->
+    <group android:id="@+id/grupo_professor">
+        <item
+            android:id="@+id/acao_atribuicoes"
+            android:title="Atribuições" />
+    </group>
+
+    <!-- Só no painel do aluno (o painel do professor oculta este grupo) -->
+    <group android:id="@+id/grupo_aluno">
+        <item
+            android:id="@+id/acao_historico_progresso"
+            android:title="Histórico de progresso" />
+    </group>
+
     <group android:id="@+id/grupo_sessao">
         <item
             android:id="@+id/acao_renovar_sessao"

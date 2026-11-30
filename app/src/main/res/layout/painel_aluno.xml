@@ -72,6 +72,23 @@
                         tools:ignore="HardcodedText" />
                 </LinearLayout>
 
+                <!-- Registrar progresso (medidas + foto) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAlunoProgresso"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Registrar progresso"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/ic_progresso"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
+
                 <!-- Perfil (sempre visível) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAlunoPerfil"
@@ -82,10 +99,10 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:padding="0dp"
-                    app:icon="@drawable/ic_person"
+                    app:icon="@drawable/pessoa"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:iconSize="36dp"
+                    app:iconSize="24dp"
                     app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
                     tools:ignore="HardcodedText" />
 
@@ -156,10 +173,10 @@
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:padding="0dp"
-                    app:icon="@android:drawable/ic_menu_my_calendar"
+                    app:icon="@drawable/pessoacomlista"
                     app:iconGravity="textStart"
                     app:iconPadding="0dp"
-                    app:iconSize="48dp"
+                    app:iconSize="36dp"
                     app:layout_constraintDimensionRatio="1:1"
                     app:layout_constraintEnd_toStartOf="@+id/cardQtdTreinos"
                     app:layout_constraintHorizontal_weight="1"

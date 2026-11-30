@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Carrossel de fotos de progresso (ViewPager2 + setas + bolinhas + contador).
+    Usado via <include> no formulário e no detalhe do registro; controlado por CarrosselFotos.
+    A lixeira começa oculta: só o formulário a exibe.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card_metrica"
+    android:minHeight="160dp"
+    android:padding="8dp"
+    tools:ignore="HardcodedText">
+
+    <TextView
+        android:id="@+id/tvSemFoto"
+        android:layout_width="match_parent"
+        android:layout_height="144dp"
+        android:gravity="center"
+        android:text="Nenhuma foto"
+        android:textColor="#AAAAAA"
+        android:textSize="14sp" />
+
+    <!-- Carrossel de fotos (deslizar ou usar as setas) -->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pagerFotos"
+        android:layout_width="match_parent"
+        android:layout_height="320dp"
+        android:visibility="gone" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnFotoAnterior"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="start|center_vertical"
+        android:alpha="0.85"
+        android:contentDescription="Foto anterior"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_chevron_left"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="28dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnFotoProxima"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_gravity="end|center_vertical"
+        android:alpha="0.85"
+        android:contentDescription="Próxima foto"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:padding="0dp"
+        android:visibility="gone"
+        app:icon="@drawable/ic_chevron_right"
+        app:iconGravity="textStart"
+        app:iconPadding="0dp"
+        app:iconSize="28dp"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo" />
+
+    <!-- Contador + lixeira (canto superior direito) -->
+    <LinearLayout
+        android:id="@+id/barraFotoTopo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvContadorFotos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_metrica"
+            android:paddingStart="8dp"
+            android:paddingTop="2dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="2dp"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="2/4" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnExcluirFoto"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:alpha="0.85"
+            android:contentDescription="Excluir esta foto"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:padding="0dp"
+            android:visibility="gone"
+            app:icon="@drawable/ic_delete"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="22dp"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo" />
+    </LinearLayout>
+
+    <!-- Bolinhas indicando a foto atual -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabDots"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@android:color/transparent"
+        android:visibility="gone"
+        app:tabBackground="@drawable/dot_selector"
+        app:tabGravity="center"
+        app:tabIndicatorHeight="0dp"
+        app:tabMaxWidth="18dp"
+        app:tabMinWidth="18dp"
+        app:tabMode="fixed"
+        app:tabPaddingEnd="0dp"
+        app:tabPaddingStart="0dp"
+        app:tabRippleColor="@null" />
+</FrameLayout>

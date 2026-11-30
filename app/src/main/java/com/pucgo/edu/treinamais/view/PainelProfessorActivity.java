@@ -7,9 +7,13 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.core.view.MenuCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.pucgo.edu.treinamais.R;
 import com.pucgo.edu.treinamais.databinding.PainelProfBinding;
 import com.pucgo.edu.treinamais.network.ApiClient;
 import com.pucgo.edu.treinamais.network.dto.AlunoResponseDto;
@@ -44,6 +48,7 @@ public class PainelProfessorActivity extends AppCompatActivity {
 
         B = PainelProfBinding.inflate(getLayoutInflater());
         setContentView(B.getRoot());
+        minimizarAoVoltar();
 
         B.btnProfPerfil.setOnClickListener(v -> {
             Intent intent = new Intent(this, PerfilActivity.class);
@@ -62,6 +67,20 @@ public class PainelProfessorActivity extends AppCompatActivity {
         configurarListeners();
         configurarMonitoramentoSessao();
         carregarAlunos();
+    }
+
+    /**
+     * O painel é a primeira tela da pilha após o login (MainActivity é finalizada).
+     * Voltar aqui minimiza o app em vez de destruir o painel; assim as telas abertas
+     * a partir dele sempre têm para onde voltar.
+     */
+    private void minimizarAoVoltar() {
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                moveTaskToBack(true);
+            }
+        });
     }
 
     // Recarrega os dados ao voltar para a tela
@@ -214,16 +233,33 @@ public class PainelProfessorActivity extends AppCompatActivity {
     }
 
     private void configurarListeners() {
-        B.btnProfLogout.setOnClickListener(v -> realizarLogout());
+        B.btnMenuProf.setOnClickListener(this::abrirMenuOpcoes);
+    }
 
-        B.btnRenovarSessao.setOnClickListener(v -> realizarRenovacao());
-
-        B.btnVerificarStatus.setOnClickListener(v -> testarEndpointMe());
-
-        B.btnGerenciarAtribuicoes.setOnClickListener(v -> {
-            Intent intent = new Intent(PainelProfessorActivity.this, AtribuicaoActivity.class);
-            startActivity(intent);
+    /** Menu ⋮ do cabeçalho (res/menu/menu_painel.xml). */
+    private void abrirMenuOpcoes(View anchor) {
+        PopupMenu menu = new PopupMenu(this, anchor);
+        menu.getMenuInflater().inflate(R.menu.menu_painel, menu.getMenu());
+        menu.getMenu().setGroupVisible(R.id.grupo_aluno, false); // opções só do aluno
+        MenuCompat.setGroupDividerEnabled(menu.getMenu(), true);
+        menu.setOnMenuItemClickListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.acao_atribuicoes) {
+                startActivity(new Intent(PainelProfessorActivity.this, AtribuicaoActivity.class));
+                return true;
+            } else if (id == R.id.acao_renovar_sessao) {
+                realizarRenovacao();
+                return true;
+            } else if (id == R.id.acao_testar_me) {
+                testarEndpointMe();
+                return true;
+            } else if (id == R.id.acao_sair) {
+                realizarLogout();
+                return true;
+            }
+            return false;
         });
+        menu.show();
     }
 
     private void configurarMonitoramentoSessao() {

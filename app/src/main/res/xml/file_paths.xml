@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pastas compartilhadas via FileProvider (a câmera grava a foto de progresso aqui) -->
+<paths>
+    <cache-path
+        name="fotos_progresso"
+        path="fotos_progresso/" />
+</paths>

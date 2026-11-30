@@ -41,6 +41,34 @@
         <activity
             android:name=".view.AtribuicaoActivity"
             android:exported="false" />
+        <activity
+            android:name=".view.ProgressoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.HistoricoProgressoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.DetalheProgressoActivity"
+            android:exported="false" />
+
+        <!-- Permite que o app de câmera grave a foto de progresso no cache do app -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
     </application>
+
+    <!-- Necessário (Android 11+) para encontrar um app de câmera -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
 
 </manifest>

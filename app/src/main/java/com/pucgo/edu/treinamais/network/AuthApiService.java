@@ -7,19 +7,25 @@ import com.pucgo.edu.treinamais.network.dto.MessageResponseDto;
 import com.pucgo.edu.treinamais.network.dto.ProfessorMetricasResponseDto;
 import com.pucgo.edu.treinamais.network.dto.ProfessorResponseDto;
 import com.pucgo.edu.treinamais.network.dto.RegisterRequestDto;
+import com.pucgo.edu.treinamais.network.dto.RegistroProgressoResponseDto;
 import com.pucgo.edu.treinamais.network.dto.TreinoResponseDto;
 
 import java.util.List;
 import java.util.Map;
 
-import retrofit2.http.DELETE;
+import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
 import retrofit2.http.PUT;
+import retrofit2.http.Part;
+import retrofit2.http.Streaming;
 import retrofit2.http.Path;
 import retrofit2.http.Query;
 
@@ -78,5 +84,26 @@ public interface AuthApiService {
             @Path("treinoId") Long treinoId,
             @Path("alunoId") Long alunoId
     );
+
+    /**
+     * Registro de progresso (multipart): "dados" é o JSON com as medidas;
+     * "fotos" e "thumbs" são as imagens e suas miniaturas, na mesma ordem.
+     */
+    @Multipart
+    @POST("api/progresso/me")
+    Call<RegistroProgressoResponseDto> criarRegistroProgresso(
+            @Part("dados") RequestBody dados,
+            @Part List<MultipartBody.Part> fotos,
+            @Part List<MultipartBody.Part> thumbs
+    );
+
+    /** Registros do aluno logado, do mais recente ao mais antigo (sem os bytes das fotos). */
+    @GET("api/progresso/me")
+    Call<List<RegistroProgressoResponseDto>> listarMeusRegistrosProgresso();
+
+    /** Imagem (JPEG/PNG/WEBP) de uma foto de progresso. */
+    @Streaming
+    @GET("api/progresso/fotos/{idFoto}")
+    Call<ResponseBody> baixarFotoProgresso(@Path("idFoto") Long idFoto);
 
 }

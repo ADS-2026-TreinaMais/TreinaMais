@@ -29,14 +29,13 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                android:baselineAligned="false"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginRight="8dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
@@ -73,75 +72,55 @@
                         tools:ignore="HardcodedText" />
                 </LinearLayout>
 
-                <!-- Botão Perfil -->
+                <!-- Registrar progresso (medidas + foto) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAlunoProgresso"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Registrar progresso"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/ic_progresso"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
-                <!-- Botão Sair -->
+                <!-- Perfil (sempre visível) -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAlunoPerfil"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="Perfil"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/pessoa"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="24dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="2">
-
-                    <androidx.constraintlayout.helper.widget.Flow
-                        android:id="@+id/Flow"
-                        android:layout_width="0dp"
-                        android:layout_height="0dp"
-                        app:constraint_referenced_ids="btnRenovarSessaoAluno,btnVerificarStatusAluno,btnAlunoPerfil,btnAlunoLogout"
-                        app:flow_horizontalGap="4dp"
-                        app:flow_maxElementsWrap="2"
-                        app:flow_wrapMode="aligned"
-                        app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnRenovarSessaoAluno"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="RENOVAR\nSESSÃO"
-                        app:layout_constraintHorizontal_weight="1"
-                        app:layout_constraintVertical_weight="1"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteY="219dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnVerificarStatusAluno"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="TESTAR /ME"
-                        app:layout_constraintHorizontal_weight="1"
-                        app:layout_constraintVertical_weight="1"
-                        tools:ignore="HardcodedText"
-                        tools:layout_editor_absoluteX="7dp"
-                        tools:layout_editor_absoluteY="219dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAlunoPerfil"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="PERFIL"
-                        android:textStyle="bold"
-                        app:cornerRadius="8dp"
-                        app:layout_constraintHorizontal_weight="1"
-                        app:layout_constraintVertical_weight="1"
-                        app:strokeWidth="1dp"
-                        tools:layout_editor_absoluteY="48dp" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAlunoLogout"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:text="SAIR"
-                        android:textStyle="bold"
-                        app:cornerRadius="8dp"
-                        app:layout_constraintHorizontal_weight="1"
-                        app:layout_constraintVertical_weight="1"
-                        app:strokeWidth="1dp"
-                        tools:layout_editor_absoluteX="376dp"
-                        tools:layout_editor_absoluteY="307dp" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- Menu de opções (⋮): Renovar sessão, Testar /me, Sair -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMenuAluno"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="Mais opções"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/ic_more_vert"
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="36dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
             </LinearLayout>
 
@@ -149,61 +128,87 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="SEUS TREINOS"
+                android:text="PROFESSORES"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 tools:ignore="HardcodedText" />
 
-            <LinearLayout
+            <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/seusTreinosLY"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="6dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
+                android:layout_marginBottom="6dp">
 
+                <!-- Botões circulares: cantos de 50% + proporção 1:1 (altura = largura) -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddProf"
-                    style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
+                    android:layout_height="0dp"
                     android:layout_marginEnd="12dp"
-                    android:layout_weight="1"
                     android:contentDescription="Escolher Professor"
-                    app:cornerRadius="28dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
                     app:icon="@android:drawable/ic_input_add"
                     app:iconGravity="textStart"
-                    app:iconSize="48dp" />
+                    app:iconPadding="0dp"
+                    app:iconSize="48dp"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toStartOf="@+id/btnMeuProf"
+                    app:layout_constraintHeight_max="48dp"
+                    app:layout_constraintHorizontal_chainStyle="spread"
+                    app:layout_constraintHorizontal_weight="1"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_max="48dp"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnMeuProf"
-                    style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
+                    android:layout_height="0dp"
                     android:layout_marginEnd="12dp"
-                    android:layout_weight="1"
                     android:contentDescription="Meu Professor"
-                    app:cornerRadius="28dp"
-                    app:icon="@android:drawable/ic_menu_my_calendar"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
+                    app:icon="@drawable/pessoacomlista"
                     app:iconGravity="textStart"
-                    app:iconSize="48dp"
+                    app:iconPadding="0dp"
+                    app:iconSize="36dp"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toStartOf="@+id/cardQtdTreinos"
+                    app:layout_constraintHorizontal_weight="1"
+                    app:layout_constraintStart_toEndOf="@+id/btnAddProf"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
                     tools:ignore="HardcodedText" />
 
+                <!-- Card com a mesma altura dos botões -->
                 <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
+                    android:id="@+id/cardQtdTreinos"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
                     android:layout_marginEnd="12dp"
-                    android:layout_weight="1"
                     android:background="@drawable/bg_card_metrica"
+                    android:baselineAligned="false"
                     android:gravity="center"
-                    android:orientation="vertical">
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="@+id/btnAddProf"
+                    app:layout_constraintEnd_toStartOf="@+id/btnExcluirProf"
+                    app:layout_constraintStart_toEndOf="@+id/btnMeuProf"
+                    app:layout_constraintTop_toTopOf="@+id/btnAddProf">
 
                     <TextView
                         android:id="@+id/tvQtdTreinos"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:layout_marginBottom="2dp"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
                         android:text="0"
                         android:textColor="#4CAF50"
                         android:textSize="32sp"
@@ -211,10 +216,12 @@
 
                     <TextView
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginEnd="8dp"
+                        android:gravity="center_vertical"
+                        android:includeFontPadding="false"
                         android:text="Treinos Ativos"
-                        android:textAlignment="center"
                         android:textColor="#CCCCCC"
                         android:textSize="12sp"
                         tools:ignore="HardcodedText" />
@@ -222,17 +229,25 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnExcluirProf"
-                    style="@style/Widget.Material3.Button.IconButton.Filled"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center"
-                    android:layout_weight="1"
+                    android:layout_height="0dp"
                     android:contentDescription="Remover Professor"
-                    app:cornerRadius="28dp"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    android:padding="0dp"
                     app:icon="@android:drawable/ic_menu_delete"
-                    app:iconSize="48dp" />
+                    app:iconGravity="textStart"
+                    app:iconPadding="0dp"
+                    app:iconSize="48dp"
+                    app:layout_constraintDimensionRatio="1:1"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_weight="1"
+                    app:layout_constraintStart_toEndOf="@+id/cardQtdTreinos"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Circulo"
+                    tools:ignore="HardcodedText" />
 
-            </LinearLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <TextView
                 android:layout_width="wrap_content"

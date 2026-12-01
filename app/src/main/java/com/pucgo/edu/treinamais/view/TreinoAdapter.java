@@ -17,6 +17,15 @@ import java.util.List;
 public class TreinoAdapter extends RecyclerView.Adapter<TreinoAdapter.TreinoViewHolder> {
 
     private final List<TreinoResponseDto> treinos = new ArrayList<>();
+    private OnTreinoClickListener listener;
+
+    public interface OnTreinoClickListener {
+        void onTreinoClick(TreinoResponseDto treino);
+    }
+
+    public void setOnTreinoClickListener(OnTreinoClickListener listener) {
+        this.listener = listener;
+    }
 
     public void setTreinos(List<TreinoResponseDto> novosTreinos) {
         this.treinos.clear();
@@ -61,6 +70,12 @@ public class TreinoAdapter extends RecyclerView.Adapter<TreinoAdapter.TreinoView
 
         String status = treino.getStatus() != null ? treino.getStatus() : "ATIVO";
         holder.tvStatus.setText(status);
+
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onTreinoClick(treino);
+            }
+        });
     }
 
     @Override

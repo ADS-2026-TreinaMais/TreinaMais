@@ -200,6 +200,49 @@ class CatalogoExercicioControllerTest {
                 .andExpect(jsonPath("$.exercicios[0].instrucoes").value("Step:1 Deite no banco.\nStep:2 Empurre a barra."));
     }
 
+    @Test
+    void deveAtualizarEConsultarTreinoComExercicioImportadoDaApi() throws Exception {
+        ExercicioRequest inicial = new ExercicioRequest("Flexão", 3, "12", null, 60, 1, null);
+        CriarTreinoRequest criarReq = new CriarTreinoRequest();
+        criarReq.setNome("Treino Inicial");
+        criarReq.setObjetivo("Resistência");
+        criarReq.setExercicios(List.of(inicial));
+
+        MvcResult criado = mockMvc.perform(post("/api/treinos")
+                        .header("Authorization", "Bearer " + tokenProfessor)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(criarReq)))
+                .andExpect(status().isCreated())
+                .andReturn();
+
+        Long treinoId = objectMapper.readTree(criado.getResponse().getContentAsString()).get("id").asLong();
+
+        ExercicioRequest importado = new ExercicioRequest("Cable Crossover", 4, "10-12", "20kg", 75, 1, "Pausa no pico");
+        importado.setExercicioExternoId("0CXGHya");
+        importado.setGifUrl("https://static.exercisedb.dev/media/0CXGHya.gif");
+        importado.setInstrucoes("Step:1 Ajuste as polias.\nStep:2 Cruze os cabos.");
+
+        com.pucgo.edu.treinamais.dto.request.AtualizarTreinoRequest atualizarReq =
+                new com.pucgo.edu.treinamais.dto.request.AtualizarTreinoRequest(
+                        "Treino Peito Atualizado", "Foco em peitoral", "Hipertrofia", "ATIVO", List.of(importado));
+
+        mockMvc.perform(org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put("/api/treinos/{id}", treinoId)
+                        .header("Authorization", "Bearer " + tokenProfessor)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(atualizarReq)))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nome").value("Treino Peito Atualizado"))
+                .andExpect(jsonPath("$.exercicios[0].exercicioExternoId").value("0CXGHya"))
+                .andExpect(jsonPath("$.exercicios[0].gifUrl").value("https://static.exercisedb.dev/media/0CXGHya.gif"))
+                .andExpect(jsonPath("$.exercicios[0].instrucoes").value("Step:1 Ajuste as polias.\nStep:2 Cruze os cabos."));
+
+        mockMvc.perform(get("/api/treinos/{id}", treinoId)
+                        .header("Authorization", "Bearer " + tokenProfessor))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.exercicios[0].exercicioExternoId").value("0CXGHya"))
+                .andExpect(jsonPath("$.exercicios[0].carga").value("20kg"));
+    }
+
     private String cadastrarELogarProfessor() throws Exception {
         RegisterRequest reg = new RegisterRequest();
         reg.setNome("Prof. Catalogo");

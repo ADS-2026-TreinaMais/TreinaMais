@@ -5,8 +5,14 @@
     <!-- Só no painel do professor (o painel do aluno oculta este grupo) -->
     <group android:id="@+id/grupo_professor">
         <item
+            android:id="@+id/acao_gerenciar_treinos"
+            android:title="Criar / editar treinos" />
+        <item
             android:id="@+id/acao_atribuicoes"
             android:title="Atribuições" />
+        <item
+            android:id="@+id/acao_catalogo_exercicios"
+            android:title="Catálogo de exercícios" />
     </group>
 
     <!-- Só no painel do aluno (o painel do professor oculta este grupo) -->

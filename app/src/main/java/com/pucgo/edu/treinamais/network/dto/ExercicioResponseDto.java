@@ -6,10 +6,13 @@ public class ExercicioResponseDto {
     private String nomeExercicio;
     private Integer series;
     private String repeticoes;
-    private Double carga;
+    private String carga;
     private Integer descansoSegundos;
     private Integer ordem;
     private String observacoes;
+    private String exercicioExternoId;
+    private String gifUrl;
+    private String instrucoes;
 
     public ExercicioResponseDto() {
     }
@@ -46,11 +49,11 @@ public class ExercicioResponseDto {
         this.repeticoes = repeticoes;
     }
 
-    public Double getCarga() {
+    public String getCarga() {
         return carga;
     }
 
-    public void setCarga(Double carga) {
+    public void setCarga(String carga) {
         this.carga = carga;
     }
 
@@ -76,5 +79,29 @@ public class ExercicioResponseDto {
 
     public void setObservacoes(String observacoes) {
         this.observacoes = observacoes;
+    }
+
+    public String getExercicioExternoId() {
+        return exercicioExternoId;
+    }
+
+    public void setExercicioExternoId(String exercicioExternoId) {
+        this.exercicioExternoId = exercicioExternoId;
+    }
+
+    public String getGifUrl() {
+        return gifUrl;
+    }
+
+    public void setGifUrl(String gifUrl) {
+        this.gifUrl = gifUrl;
+    }
+
+    public String getInstrucoes() {
+        return instrucoes;
+    }
+
+    public void setInstrucoes(String instrucoes) {
+        this.instrucoes = instrucoes;
     }
 }

@@ -88,6 +88,13 @@ public class PainelAlunoActivity extends AppCompatActivity {
     private void inicializarViews() {
         B.recyclerTreinosAluno.setLayoutManager(new LinearLayoutManager(this));
         treinoAdapter = new TreinoAdapter();
+        treinoAdapter.setOnTreinoClickListener(treino -> {
+            if (treino.getId() != null) {
+                Intent intent = new Intent(PainelAlunoActivity.this, DetalheTreinoActivity.class);
+                intent.putExtra(DetalheTreinoActivity.EXTRA_TREINO_ID, treino.getId());
+                startActivity(intent);
+            }
+        });
         B.recyclerTreinosAluno.setAdapter(treinoAdapter);
     }
 

@@ -244,8 +244,14 @@ public class PainelProfessorActivity extends AppCompatActivity {
         MenuCompat.setGroupDividerEnabled(menu.getMenu(), true);
         menu.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.acao_atribuicoes) {
+            if (id == R.id.acao_gerenciar_treinos) {
+                startActivity(new Intent(PainelProfessorActivity.this, FormTreinoActivity.class));
+                return true;
+            } else if (id == R.id.acao_atribuicoes) {
                 startActivity(new Intent(PainelProfessorActivity.this, AtribuicaoActivity.class));
+                return true;
+            } else if (id == R.id.acao_catalogo_exercicios) {
+                startActivity(new Intent(PainelProfessorActivity.this, CatalogoExerciciosActivity.class));
                 return true;
             } else if (id == R.id.acao_renovar_sessao) {
                 realizarRenovacao();

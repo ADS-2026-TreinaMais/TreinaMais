@@ -1,7 +1,12 @@
 package com.pucgo.edu.treinamais.network;
 
 import com.pucgo.edu.treinamais.network.dto.AlunoResponseDto;
+import com.pucgo.edu.treinamais.network.dto.AtualizarTreinoRequestDto;
 import com.pucgo.edu.treinamais.network.dto.AuthResponseDto;
+import com.pucgo.edu.treinamais.network.dto.CatalogoExercicioPageResponseDto;
+import com.pucgo.edu.treinamais.network.dto.CatalogoExercicioResponseDto;
+import com.pucgo.edu.treinamais.network.dto.CatalogoFiltrosResponseDto;
+import com.pucgo.edu.treinamais.network.dto.CriarTreinoRequestDto;
 import com.pucgo.edu.treinamais.network.dto.LoginRequestDto;
 import com.pucgo.edu.treinamais.network.dto.MessageResponseDto;
 import com.pucgo.edu.treinamais.network.dto.ProfessorMetricasResponseDto;
@@ -70,6 +75,12 @@ public interface AuthApiService {
     @GET("api/treinos")
     Call<List<TreinoResponseDto>> getTreinos();
 
+    @POST("api/treinos")
+    Call<TreinoResponseDto> criarTreino(@Body CriarTreinoRequestDto request);
+
+    @PUT("api/treinos/{id}")
+    Call<TreinoResponseDto> atualizarTreino(@Path("id") Long id, @Body AtualizarTreinoRequestDto request);
+
     @GET("api/treinos/{id}")
     Call<TreinoResponseDto> getTreinoPorId(@Path("id") Long id);
 
@@ -105,5 +116,22 @@ public interface AuthApiService {
     @Streaming
     @GET("api/progresso/fotos/{idFoto}")
     Call<ResponseBody> baixarFotoProgresso(@Path("idFoto") Long idFoto);
+
+    @GET("api/catalogo/exercicios")
+    Call<CatalogoExercicioPageResponseDto> buscarCatalogoExercicios(
+            @Query("nome") String nome,
+            @Query("bodyPart") String bodyPart,
+            @Query("muscle") String muscle,
+            @Query("equipment") String equipment,
+            @Query("limit") Integer limit,
+            @Query("after") String after,
+            @Query("somenteCache") Boolean somenteCache
+    );
+
+    @GET("api/catalogo/exercicios/{externalId}")
+    Call<CatalogoExercicioResponseDto> buscarExercicioCatalogoPorId(@Path("externalId") String externalId);
+
+    @GET("api/catalogo/filtros")
+    Call<CatalogoFiltrosResponseDto> obterFiltrosCatalogo();
 
 }

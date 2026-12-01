@@ -42,6 +42,16 @@
             android:name=".view.AtribuicaoActivity"
             android:exported="false" />
         <activity
+            android:name=".view.CatalogoExerciciosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.FormTreinoActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".view.DetalheTreinoActivity"
+            android:exported="false" />
+        <activity
             android:name=".view.ProgressoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

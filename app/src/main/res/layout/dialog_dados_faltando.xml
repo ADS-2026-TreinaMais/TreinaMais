@@ -33,7 +33,7 @@
         android:text="Volte para preencher, ou deslize para salvar o registro deixando esses dados em branco."
         android:textSize="14sp" />
 
-    <com.pucgo.edu.treinamais.view.DeslizarParaConfirmarView
+    <pucgoedu.treinamais.view.DeslizarParaConfirmarView
         android:id="@+id/deslizarConfirmar"
         android:layout_width="match_parent"
         android:layout_height="56dp"

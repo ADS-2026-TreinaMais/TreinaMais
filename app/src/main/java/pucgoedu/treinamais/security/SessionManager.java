@@ -2,6 +2,8 @@ package pucgoedu.treinamais.security;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 
 import androidx.security.crypto.EncryptedSharedPreferences;
@@ -11,6 +13,8 @@ import pucgoedu.treinamais.localModel.AppDatabase;
 import pucgoedu.treinamais.localModel.UserSessionEntity;
 import pucgoedu.treinamais.network.dto.AuthResponseDto;
 
+import java.util.Set;
+import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -31,8 +35,15 @@ public class SessionManager {
     private final SharedPreferences preferences;
     private final AppDatabase database;
     private final ExecutorService executorService;
-    private SessionListener sessionListener;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
 
+    /**
+     * Telas interessadas no fim da sessão. Cada uma se registra ao abrir e se remove em
+     * onDestroy(); assim este singleton nunca segura uma Activity já encerrada.
+     */
+    private final Set<SessionListener> listeners = new CopyOnWriteArraySet<>();
+
+    /** Chamados sempre na thread principal. */
     public interface SessionListener {
         void onSessionExpired();
         void onLoggedOut();
@@ -72,7 +83,13 @@ public class SessionManager {
         }
     }
 
-    public void setSessionListener(SessionListener listener) {this.sessionListener = listener;}
+    public void adicionarListener(SessionListener listener) {
+        listeners.add(listener);
+    }
+
+    public void removerListener(SessionListener listener) {
+        listeners.remove(listener);
+    }
 
     public synchronized void saveSession(AuthResponseDto authResponse) {
         if (authResponse == null || authResponse.getToken() == null) {
@@ -153,7 +170,31 @@ public class SessionManager {
         return token != null && !token.trim().isEmpty() && !isTokenExpired();
     }
 
-    public synchronized void clearSession() {
+    /** Logout: limpa a sessão e avisa as telas (onLoggedOut). */
+    public void clearSession() {
+        limparSessao();
+        notificar(false);
+    }
+
+    /** Token expirado/revogado (HTTP 401): limpa a sessão e avisa as telas (onSessionExpired). */
+    public void notifySessionExpired() {
+        limparSessao();
+        notificar(true);
+    }
+
+    private void notificar(boolean expirada) {
+        mainHandler.post(() -> {
+            for (SessionListener listener : listeners) {
+                if (expirada) {
+                    listener.onSessionExpired();
+                } else {
+                    listener.onLoggedOut();
+                }
+            }
+        });
+    }
+
+    private synchronized void limparSessao() {
         preferences.edit().clear().apply();
 
         executorService.execute(() -> {
@@ -164,16 +205,5 @@ public class SessionManager {
                 Log.e(TAG, "Erro ao limpar cache de sessão no Room", e);
             }
         });
-
-        if (sessionListener != null) {
-            sessionListener.onLoggedOut();
-        }
-    }
-
-    public void notifySessionExpired() {
-        clearSession();
-        if (sessionListener != null) {
-            sessionListener.onSessionExpired();
-        }
     }
 }

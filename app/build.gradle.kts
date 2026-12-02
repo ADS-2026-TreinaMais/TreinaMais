@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.constraintlayout)
     implementation(libs.recyclerview)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
 
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)

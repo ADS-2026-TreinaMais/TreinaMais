@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela do professor para um aluno: atribuir/remover treinos e ver o progresso (somente leitura) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:paddingStart="24dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="24dp"
+    tools:context=".view.professor.DetalheAlunoActivity"
+    tools:ignore="HardcodedText">
+
+    <!-- Cabeçalho -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnVoltarDetalheAluno"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="-12dp"
+            android:contentDescription="Voltar"
+            app:icon="@drawable/ic_chevron_left"
+            app:iconSize="28dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvNomeDetalheAluno"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                tools:text="Nome do aluno" />
+
+            <TextView
+                android:id="@+id/tvEmailDetalheAluno"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="13sp"
+                tools:text="aluno@exemplo.com" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Alterna entre as duas funções -->
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/grupoAbasDetalheAluno"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:checkedButton="@id/btnAbaTreinos"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAbaTreinos"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="TREINOS" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAbaProgresso"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="PROGRESSO" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Aba TREINOS: escolhe um treino e atribui/remove deste aluno -->
+        <ScrollView
+            android:id="@+id/painelTreinosAluno"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="24dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="SELECIONE O TREINO"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <Spinner
+                    android:id="@+id/spTreinosAluno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_card_metrica"
+                    android:padding="12dp" />
+
+                <TextView
+                    android:id="@+id/tvInfoTreinoAluno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textSize="13sp"
+                    tools:text="Este treino ainda não está atribuído ao aluno." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnAlternarTreinoAluno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="ATRIBUIR TREINO"
+                    android:visibility="gone"
+                    app:icon="@android:drawable/ic_input_add"
+                    tools:visibility="visible" />
+
+                <TextView
+                    android:id="@+id/tvEstadoTreinosAluno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_card_metrica"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:text="Carregando treinos..."
+                    android:textSize="14sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Aba PROGRESSO: mesmo histórico que o aluno vê, sem edição -->
+        <FrameLayout
+            android:id="@+id/painelProgressoAluno"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerRegistrosAluno"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="24dp"
+                android:visibility="gone"
+                tools:listitem="@layout/item_registro_progresso" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/progressRegistrosAluno"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:indeterminate="true" />
+
+            <!-- Vazio ou erro -->
+            <LinearLayout
+                android:id="@+id/painelMensagemProgressoAluno"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvMensagemProgressoAluno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="24dp"
+                    android:textSize="18sp"
+                    tools:text="Este aluno ainda não registrou progresso." />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnTentarNovamenteProgressoAluno"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TENTAR NOVAMENTE"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.TreinaMais.Button" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+</LinearLayout>

@@ -112,6 +112,10 @@ public interface AuthApiService {
     @GET("api/progresso/me")
     Call<List<RegistroProgressoResponseDto>> listarMeusRegistrosProgresso();
 
+    /** Registros de um aluno vinculado ao professor logado (somente leitura). */
+    @GET("api/progresso/alunos/{alunoId}")
+    Call<List<RegistroProgressoResponseDto>> listarRegistrosProgressoDoAluno(@Path("alunoId") Long alunoId);
+
     /** Imagem (JPEG/PNG/WEBP) de uma foto de progresso. */
     @Streaming
     @GET("api/progresso/fotos/{idFoto}")

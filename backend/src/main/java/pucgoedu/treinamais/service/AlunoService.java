@@ -7,6 +7,7 @@ import pucgoedu.treinamais.localModel.Professor;
 import pucgoedu.treinamais.localModel.TipoUsuario;
 import pucgoedu.treinamais.localModel.Usuario;
 import pucgoedu.treinamais.repository.AlunoRepository;
+import pucgoedu.treinamais.repository.AlunoTreinoRepository;
 import pucgoedu.treinamais.repository.ProfessorRepository;
 import pucgoedu.treinamais.repository.UsuarioRepository;
 import org.springframework.stereotype.Service;
@@ -21,14 +22,37 @@ public class AlunoService {
     private final AlunoRepository alunoRepository;
     private final ProfessorRepository professorRepository;
     private final UsuarioRepository usuarioRepository;
+    private final AlunoTreinoRepository alunoTreinoRepository;
 
     public AlunoService(
             AlunoRepository alunoRepository,
             ProfessorRepository professorRepository,
-            UsuarioRepository usuarioRepository) {
+            UsuarioRepository usuarioRepository,
+            AlunoTreinoRepository alunoTreinoRepository) {
         this.alunoRepository = alunoRepository;
         this.professorRepository = professorRepository;
         this.usuarioRepository = usuarioRepository;
+        this.alunoTreinoRepository = alunoTreinoRepository;
+    }
+
+    /**
+     * Remove do aluno os vínculos com treinos criados pelo professor atual dele.
+     * Chamado sempre que o aluno deixa de ser acompanhado por esse professor
+     * (desvínculo por qualquer lado ou troca de professor).
+     */
+    private void removerTreinosDoProfessorAtual(Aluno aluno) {
+        if (aluno.getProfessor() != null) {
+            alunoTreinoRepository.deleteByAlunoIdAndTreinoProfessorId(aluno.getId(), aluno.getProfessor().getId());
+        }
+    }
+
+    void trocarProfessor(Aluno aluno, Professor novoProfessor) {
+        boolean mesmoProfessor = aluno.getProfessor() != null && novoProfessor != null
+                && aluno.getProfessor().getId().equals(novoProfessor.getId());
+        if (!mesmoProfessor) {
+            removerTreinosDoProfessorAtual(aluno);
+        }
+        aluno.setProfessor(novoProfessor);
     }
 
     @Transactional(readOnly = true)
@@ -75,7 +99,7 @@ public class AlunoService {
         Professor professor = professorRepository.findById(professorId)
                 .orElseThrow(() -> new ResourceNotFoundException("Professor não encontrado com id: " + professorId));
 
-        aluno.setProfessor(professor);
+        trocarProfessor(aluno, professor);
         Aluno salvo = alunoRepository.save(aluno);
         return converterParaResponse(salvo);
     }
@@ -91,7 +115,7 @@ public class AlunoService {
         Professor professor = professorRepository.findById(professorId)
                 .orElseThrow(() -> new ResourceNotFoundException("Professor não encontrado com id: " + professorId));
 
-        aluno.setProfessor(professor);
+        trocarProfessor(aluno, professor);
         Aluno salvo = alunoRepository.save(aluno);
         return converterParaResponse(salvo);
     }
@@ -104,7 +128,7 @@ public class AlunoService {
         Aluno aluno = alunoRepository.findByUsuarioId(usuario.getId())
                 .orElseThrow(() -> new ResourceNotFoundException("Perfil de aluno não encontrado"));
 
-        aluno.setProfessor(null);
+        trocarProfessor(aluno, null);
         Aluno salvo = alunoRepository.save(aluno);
         return converterParaResponse(salvo);
     }
@@ -114,7 +138,7 @@ public class AlunoService {
         Aluno aluno = alunoRepository.findById(alunoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Aluno não encontrado com id: " + alunoId));
 
-        aluno.setProfessor(null);
+        trocarProfessor(aluno, null);
         Aluno salvo = alunoRepository.save(aluno);
         return converterParaResponse(salvo);
     }

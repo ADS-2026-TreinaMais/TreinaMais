@@ -3,20 +3,29 @@
 Contas do banco de desenvolvimento local (container `treinamais-postgres`).
 **Apenas para testes locais. Não use essas senhas em produção.**
 
-Senha de todas as contas: **`123456`** (login conferido em 30/11/2026 via `POST /api/auth/login`).
+Senha de todas as contas: **`123456`** (login conferido em 02/12/2026 via `POST /api/auth/login`).
 
 | E-mail | Nome | Tipo | usuarios.id | Perfil | Vínculo |
 |---|---|---|---|---|---|
-| `teste@mail.com` | Fulano Teste | ALUNO | 1 | alunos.id = 1 | professor: Ze Prof (professores.id = 1) |
-| `zprof@mail.com` | Ze Prof | PROFESSOR | 4 | professores.id = 1 | professor do Fulano Teste |
-| `cprof@mail.com` | Ciclano Prof | PROFESSOR | 2 | professores.id = 2 | sem alunos |
+| `teste@mail.com` | Fulano Teste | ALUNO | 1 | alunos.id = 1 | sem professor |
+| `alunodois@mail.com` | Aluno Dois | ALUNO | 5 | alunos.id = 3 | professor: Ciclano Prof (professores.id = 2) |
+| `zprof@mail.com` | Ze Prof | PROFESSOR | 4 | professores.id = 1 | sem alunos |
+| `cprof@mail.com` | Ciclano Prof | PROFESSOR | 2 | professores.id = 2 | professor do Aluno Dois |
 | `bprof@mail.com` | Beltrano Prof | PROFESSOR | 3 | professores.id = 3 | sem alunos |
+
+Treinos e progresso (em 02/12/2026):
+
+| Aluno | Treinos atribuídos | Registros de progresso |
+|---|---|---|
+| Fulano Teste | treino 1 (de Ze Prof) | 2 |
+| Aluno Dois | treinos 2 e 3 (de Ciclano Prof) | 1 |
 
 Observações:
 - `usuarios.id` ≠ `professores.id`/`alunos.id`: a API usa os ids de perfil
-  (ex.: `GET /api/progresso/alunos/{alunoId}` usa `alunos.id`).
-- Fulano Teste já tem 1 registro de progresso (30/11/2026, sem fotos).
-- Para ver o progresso de um aluno como professor, use `zprof@mail.com` (é o único vinculado).
+  (ex.: `GET /api/progresso/alunos/{alunoId}` usa `alunos.id`). Não existe `alunos.id = 2`.
+- Fulano Teste está sem professor, mas ainda tem o treino 1 do Ze Prof: o vínculo foi
+  desfeito antes de o backend passar a remover os treinos do professor ao desvincular.
+- Para ver o progresso de um aluno como professor, use `cprof@mail.com` (é o único com aluno vinculado).
 
 ## Trocar de conta no app
 

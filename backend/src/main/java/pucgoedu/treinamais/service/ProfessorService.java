@@ -102,7 +102,7 @@ public class ProfessorService {
         Aluno aluno = alunoRepository.findById(alunoId)
                 .orElseThrow(() -> new ResourceNotFoundException("Aluno não encontrado com id: " + alunoId));
 
-        aluno.setProfessor(professor);
+        alunoService.trocarProfessor(aluno, professor);
         Aluno salvo = alunoRepository.save(aluno);
         return alunoService.converterParaResponse(salvo);
     }
@@ -122,7 +122,7 @@ public class ProfessorService {
             throw new IllegalArgumentException("Você só pode desvincular alunos vinculados a você mesmo.");
         }
 
-        aluno.setProfessor(null);
+        alunoService.trocarProfessor(aluno, null);
         Aluno salvo = alunoRepository.save(aluno);
         return alunoService.converterParaResponse(salvo);
     }

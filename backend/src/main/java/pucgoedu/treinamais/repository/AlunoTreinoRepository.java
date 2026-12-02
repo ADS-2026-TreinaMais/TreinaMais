@@ -14,4 +14,5 @@ public interface AlunoTreinoRepository extends JpaRepository<AlunoTreino, Long> 
     java.util.Optional<AlunoTreino> findByAlunoIdAndTreinoId(Long alunoId, Long treinoId);
     boolean existsByAlunoIdAndTreinoIdAndAtivoTrue(Long alunoId, Long treinoId);
     void deleteByAlunoIdAndTreinoId(Long alunoId, Long treinoId);
+    void deleteByAlunoIdAndTreinoProfessorId(Long alunoId, Long professorId);
 }

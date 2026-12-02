@@ -1,189 +1,223 @@
 # TreinaMais
 
-Aplicativo móvel para gerenciamento de treinos físicos, conectando professores de educação física e seus alunos.
+Aplicativo Android para gerenciamento de treinos físicos, que conecta profissionais de educação física e seus alunos.
 
 ## Sobre o projeto
 
-O **TreinaMais** é uma aplicação móvel desenvolvida como parte do Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Pontifícia Universidade Católica de Goiás (PUC Goiás), atividade curricular voltada à aplicação prática dos conhecimentos desenvolvidos ao longo do período.
+O **TreinaMais** é o produto do Projeto Integrador do curso de Análise e Desenvolvimento de Sistemas da Escola Politécnica e de Artes da Pontifícia Universidade Católica de Goiás (PUC Goiás). Nessa atividade, cada equipe desenvolve uma aplicação móvel de média a alta complexidade, passando por todo o ciclo de desenvolvimento: requisitos, implementação, testes, documentação e distribuição.
 
-O Projeto Integrador tem como proposta o desenvolvimento, em equipe, de uma aplicação móvel de média a alta complexidade, abrangendo o ciclo completo de desenvolvimento de software, desde o levantamento e especificação de requisitos até a implementação, testes, documentação e distribuição.
+**Objetivo:** desenvolver um aplicativo para o manejo pessoal de treinos e a interconexão com profissionais de educação física.
 
-Dentro desse contexto, o TreinaMais tem como domínio o acompanhamento de treinos físicos. O aplicativo permite que o professor monte treinos personalizados, cadastrando exercícios com séries, repetições e carga, e os associe a um ou mais alunos. O aluno visualiza os treinos atribuídos a ele, acompanha sua execução e registra sua evolução física por meio de fotos e, opcionalmente, medidas corporais. A aplicação utiliza regras de negócio, persistência de dados, integração com serviços externos e recursos nativos do dispositivo.
+**Justificativa:** o TreinaMais existe para facilitar a experiência de quem pratica ou tem interesse em treino físico, oferecendo uma alternativa na palma da mão para quem quer elevar o nível da própria prática.
 
-O desenvolvimento é realizado de forma incremental, com utilização de prototipação, modelagem, controle de versão, documentação técnica e testes.
+**Benefícios esperados:**
+- centralizar a comunicação entre professor e aluno;
+- reduzir o uso de papel e de planilhas soltas na montagem de treinos;
+- facilitar o acompanhamento da evolução do aluno ao longo do tempo.
+
+### Problema
+Muitos professores de educação física ainda montam e repassam treinos em papel ou em planilhas soltas. Isso dificulta a comunicação com os alunos, a atualização dos treinos e o acompanhamento da evolução física.
+
+### Solução
+O professor monta treinos personalizados, com exercícios definidos por séries, repetições e carga, e os atribui a um ou mais alunos. O aluno vê os treinos atribuídos a ele e registra sua evolução física com fotos e, opcionalmente, medidas corporais, que o professor também pode acompanhar.
+
+### Público-alvo
+- Donos e administradores de academias;
+- Profissionais de educação física independentes;
+- Usuários e clientes de academias.
+
+### Escopo
+Aplicativo nativo exclusivamente para **Android**.
+
+**Fora do escopo:** controle de dieta/nutrição, pagamentos, agendamento de aulas e funcionalidades de marketplace entre professores e alunos.
 
 ## Equipe
 
-**Grupo 1**
-
-- Cauê Antônio Gomes de Oliveira
-- João Pedro Dias
+**Grupo CodeCorpus**
+- João Pedro Dias Leopoldino
 - Luan Felipe Goulart Cardoso Trindade
 - Yuri de Sousa Silva
 
 **Orientador:** Prof. Welington Julio Dias Rodrigues
 
-## Problema
+**Cronograma:** início em 03/08/2026 · entrega final em 04/12/2026 · término em 11/12/2026
 
-Muitos professores de educação física ainda montam e repassam treinos em papel ou planilhas soltas, o que dificulta a comunicação com os alunos, a atualização dos treinos e o acompanhamento da evolução física ao longo do tempo.
+## Funcionalidades
 
-## Solução
+### Todos os usuários
+- Cadastro e login com escolha de perfil, **aluno** ou **professor**. O aluno informa CPF, data de nascimento e telefone; o professor, CREF e telefone.
+- O acesso é controlado pelo perfil: cada um vê apenas as próprias telas e dados.
+- Tela de perfil e logout. A sessão expira e pode ser renovada.
 
-O aplicativo centraliza em um único lugar a criação de treinos pelo professor e a consulta e execução desses treinos pelo aluno, além do registro da evolução física, facilitando a comunicação entre ambos e reduzindo o uso de papel e planilhas.
+### Professor
+- **Painel** com os alunos vinculados e métricas (total de alunos, alunos ativos, total de treinos).
+- **Treinos:** criar, editar e excluir treinos, com exercícios definidos por séries, repetições, carga e ordem.
+- **Catálogo de exercícios** vindo da API externa [ExerciseDB](https://oss.exercisedb.dev):
+  - busca por nome e por parte do corpo, com paginação;
+  - importa para o treino o nome, as instruções e o **GIF demonstrativo** do exercício.
+- **Atribuições**, de duas formas:
+  - um treino para vários alunos;
+  - vários treinos para um aluno, na tela do aluno.
+- **Acompanhamento do aluno:** ao tocar num aluno do painel, o professor vê o histórico de progresso dele, com fotos e medidas, somente leitura.
 
-## Público-alvo
+### Aluno
+- **Painel** com os treinos atribuídos e o detalhe de cada um (exercícios, séries, repetições, carga e GIF).
+- Escolha e troca do professor. O aluno tem um único professor por vez.
+- **Registro de progresso:**
+  - até 4 fotos tiradas com a **câmera** do aparelho;
+  - peso, percentual de gordura, cintura, braço e observação.
 
-- Professores de educação física;
-- Alunos de academia e de treinamento físico.
+  Os dados são opcionais. Se algum ficar em branco, o app avisa da importância deles e pede uma confirmação por gesto ("deslize para salvar") antes de enviar.
+- **Histórico de progresso:** lista do registro mais recente ao mais antigo; o detalhe mostra um carrossel de fotos e as medidas.
 
-## Escopo
+## Situação dos requisitos
 
-O TreinaMais é destinado exclusivamente à plataforma **Android**, com pacote instalável (APK ou AAB) testado em dispositivo físico.
+Os requisitos estão especificados na [EOR](docs/EOR-TreinaMais-V2.docx).
 
-Estão **fora do escopo** deste projeto:
+### Requisitos funcionais
 
-- Controle de dieta/nutrição;
-- Pagamentos;
-- Agendamento de aulas;
-- Funcionalidades de marketplace entre professores e alunos.
+| Ref. | Requisito | Prioridade | Situação |
+|---|---|---|---|
+| RF01 | Cadastro e login com seleção de perfil | Obrigatório | ✅ Implementado |
+| RF02 | Autenticação com controle de acesso por perfil | Obrigatório | ✅ Implementado |
+| RF03 | CRUD de treino pelo professor | Obrigatório | ✅ Implementado |
+| RF04 | CRUD de exercícios do treino (séries, repetições, carga) | Obrigatório | ✅ Implementado |
+| RF05 | Pesquisa e importação de exercícios da API externa (nome, instruções, GIF) | Obrigatório | ✅ Implementado |
+| RF06 | Associar um treino a um ou mais alunos | Obrigatório | ✅ Implementado |
+| RF07 | Aluno visualiza seus treinos | Obrigatório | ✅ Implementado |
+| RF08 | Aluno marca séries/exercícios/treino como concluído | Desejável | ⏳ Pendente |
+| RF09 | Sincronização entre base local e servidor, com dados offline | Obrigatório | ⚠️ Parcial: apenas os GIFs ficam disponíveis offline (cache em disco); os demais dados dependem do servidor |
+| RF10 | Fotos de evolução com a câmera | Obrigatório | ✅ Implementado (opcionais, até 4 por registro) |
+| RF11 | Dados de avaliação física ao longo do tempo | Desejável | ✅ Implementado, com histórico visível também ao professor |
+| RF12 | Notificação/lembrete do treino do dia | Opcional | ⏳ Pendente |
+| RF13 | Opção de pular a confirmação sobre dados de evolução não inseridos | Desejável | ✅ Implementado |
 
-## Funcionalidades previstas
+### Regras de negócio
 
-- Cadastro e login com seleção de perfil (aluno ou professor);
-- Controle de acesso por perfil de usuário;
-- Cadastro, edição e exclusão de treinos pelo professor;
-- Cadastro, edição e remoção de exercícios de um treino, com séries, repetições e carga;
-- Pesquisa e importação de exercícios (nome, instruções e GIF demonstrativo) a partir de API externa;
-- Associação de treinos a um ou mais alunos;
-- Consulta dos treinos atribuídos pelo aluno;
-- Marcação de séries, exercícios ou treino completo como concluído;
-- Registro de foto de evolução física com a câmera do dispositivo;
-- Registro de avaliação física (peso e medidas) com histórico;
-- Persistência local dos dados com funcionamento offline;
-- Sincronização de dados com servidor remoto;
-- Lembrete/notificação do treino do dia.
+| Ref. | Regra | Situação |
+|---|---|---|
+| RN1.1 | Senha com limite de 16 caracteres | ⚠️ Hoje é exigido apenas o mínimo de 6 caracteres; o limite máximo não é aplicado |
+| RN3.1 | Só professores criam, editam ou excluem treinos e exercícios | ✅ Garantido no servidor; o professor só altera os próprios treinos |
+| RN4.1 | Treinos sem exercícios não podem ser salvos | ✅ |
+| RN4.2 | Séries e repetições maiores que zero | ⚠️ Séries > 0 é validado; repetições são texto livre (ex.: "10-12") e só é exigido que estejam preenchidas |
+| RN7.1 | Um único professor por aluno, com vínculo alterável | ✅ |
+| RN7.2 | O aluno só vê os treinos associados a ele | ✅ |
+| RN10 | Fotos de progresso opcionais | ✅ |
+| RN11.1–11.2 | Dados opcionais, com diálogo explicando a importância deles | ✅ |
+| RN11.3 | Confirmar a ausência de dados deslizando um controle de confirmação ("deslize para salvar") | ✅ (`DeslizarParaConfirmarView`) |
 
-## Telas previstas
-
-- **Login/Cadastro:** com seleção de perfil (aluno ou professor);
-- **Home do Aluno:** lista de treinos atribuídos ao aluno logado;
-- **Detalhe do Treino (aluno):** exercícios, séries, repetições e carga, botão de concluir e acesso à câmera para foto de evolução;
-- **Home do Professor:** lista de alunos vinculados;
-- **Criar/Editar Treino (professor):** busca de exercícios na API externa, definição de séries/repetições e associação a alunos;
-- **Perfil/Configurações:** dados da conta e logout;
-- **Evolução Física (desejável):** galeria de fotos e histórico de medidas do aluno.
-
-## Tecnologias
-
-- **Android** — plataforma de destino;
-- **Java** — linguagem principal *(a confirmar pela equipe)*;
-- **Android Studio** — ambiente de desenvolvimento;
-- **XML** — construção das interfaces;
-- **GitHub** — controle de versão, hospedagem do código e colaboração;
-- **Banco de Dados (a definir)** — persistência local;
-- **Backend remoto gratuito (a definir, ex.: Firebase)** — persistência e sincronização de dados;
-- **API REST de exercícios (a definir)** — base de dados externa de exercícios.
-
-> As tecnologias e bibliotecas poderão ser atualizadas durante o desenvolvimento do projeto.
+Além disso, as fotos só podem ser baixadas pelo próprio aluno e pelo seu professor, e o e-mail é único por usuário.
 
 ## Arquitetura
 
-O projeto será organizado em camadas, buscando separar as responsabilidades da aplicação:
+Sistema **cliente–servidor**: o app Android é um cliente leve e todas as regras de negócio ficam no backend.
 
-```text
-Interface
-   ↓
-Lógica de apresentação
-   ↓
-Regras de negócio
-   ↓
-Persistência e serviços
 ```
+ App Android (Java)
+      │  REST/JSON + token JWT
+      ▼
+ Backend Spring Boot ──► PostgreSQL       (dados)
+      │              ──► Silo (MinIO)     (fotos de progresso)
+      └──────────────► ExerciseDB (API externa, com cache no banco)
+```
+
+- **Backend:** arquitetura em camadas (Controlador → Serviço → Repositório), entidades JPA e DTOs separados, Spring Security com JWT e sessões registradas no banco (logout/revogação), e tratamento de erros centralizado.
+- **App Android:** telas organizadas por funcionalidade. A EOR prevê o padrão MVC (RSIS1), e o app começou assim, com a lógica nas Activities. Ele está migrando para **MVVM** (`ViewModel` + `LiveData`): as telas de Catálogo, Atribuições, Detalhe do aluno e Histórico de progresso já usam o novo padrão, e as demais ainda seguem o modelo original.
+
+### Destaques de implementação
+- **Catálogo resiliente:** o backend guarda os exercícios consultados no PostgreSQL (validade de 24 h). Quando a ExerciseDB falha ou limita as requisições, ele responde a partir desse cache e espera 60 s antes de tentar a API de novo.
+- **Cache de GIFs** em memória e em disco no app: cada GIF é baixado uma vez por aparelho e continua disponível offline.
+- **Fotos fora do banco:** as imagens vão para o Silo, um armazenamento de objetos compatível com S3, e o PostgreSQL guarda só os metadados. O app redimensiona as fotos e gera miniaturas antes de enviar.
+- **Sessão segura:** o token fica em preferências criptografadas, e uma resposta 401 do servidor leva o app de volta ao login automaticamente.
+
+## Tecnologias
+
+| Área | Tecnologias |
+|---|---|
+| App | Android (mín. Android 8.0 / API 26, alvo API 35), Java 11, layouts XML + ViewBinding, Material Components 3 |
+| Bibliotecas do app | Retrofit, OkHttp, Gson, AndroidX Lifecycle (ViewModel/LiveData), RecyclerView, Room, Security Crypto |
+| Backend | Java 21, Spring Boot 3.3 (Web, Security, Data JPA, Validation), JJWT, cliente MinIO |
+| Banco de dados | PostgreSQL 16 (H2 em memória no perfil `dev`) |
+| Fotos | Silo (derivado do MinIO, compatível com S3) |
+| API externa | ExerciseDB |
+| Infraestrutura local | Docker Compose (PostgreSQL, pgAdmin, Silo) |
+| Ferramentas | Android Studio, Gradle, Maven, Git/GitHub |
+| Testes | JUnit + Mockito (backend), JUnit (app) |
+
+## Estrutura do repositório
+
+```
+TreinaMais/
+├── app/                  app Android (pacote pucgoedu.treinamais)
+│   └── src/main/java/pucgoedu/treinamais/
+│       ├── network/      cliente Retrofit e DTOs da API
+│       ├── security/     sessão do usuário
+│       ├── localModel/   banco local (Room)
+│       ├── util/         utilitários (cache de GIFs, formatação)
+│       └── view/         telas por funcionalidade: common, aluno, professor, treino, catalogo, progresso
+├── backend/              API REST em Spring Boot
+│   └── src/main/java/pucgoedu/treinamais/
+│       ├── controller/  service/  repository/  model/  dto/
+│       ├── security/     JWT e sessões
+│       ├── client/       cliente da ExerciseDB
+│       └── config/  exception/
+├── docs/                 documentação do projeto
+├── compose.yaml          PostgreSQL, pgAdmin e Silo para desenvolvimento
+├── init.sql              criação das tabelas (executado pelo container do PostgreSQL)
+├── .env.example          modelo das variáveis de ambiente
+└── contas-teste.md       contas de teste do ambiente local
+```
+
+## Como executar (ambiente local)
+
+### Pré-requisitos
+- JDK 21 (backend) e Android Studio (app);
+- Docker com Docker Compose;
+- Um emulador Android ou um aparelho com Android 8.0 ou superior.
+
+### 1. Variáveis de ambiente e serviços
+```bash
+cp .env.example .env        # ajuste usuário/senha se quiser (a senha precisa de 8+ caracteres)
+docker compose up -d        # sobe PostgreSQL (5432), pgAdmin (5050) e Silo (9000/9001)
+```
+
+### 2. Backend
+```bash
+cd backend
+./mvnw spring-boot:run      # no Windows: mvnw.cmd spring-boot:run
+```
+A API sobe em `http://localhost:8081`. O perfil padrão é `prod`, que usa o PostgreSQL do Docker; o perfil `dev` usa um H2 em memória.
+
+### 3. App
+Abra a pasta raiz no Android Studio e execute o módulo `app`.
+- **Emulador:** o app acessa o backend em `10.0.2.2:8081` automaticamente.
+- **Aparelho físico (USB):** redirecione a porta antes de abrir o app:
+  ```bash
+  adb reverse tcp:8081 tcp:8081
+  ```
+
+### 4. Contas de teste
+As contas do ambiente local (aluno e professores) estão em [`contas-teste.md`](contas-teste.md).
+
+### Testes
+```bash
+./gradlew :app:testDebugUnitTest     # app
+cd backend && ./mvnw test            # backend
+```
+
+## Documentação
+
+| Documento | Descrição |
+|---|---|
+| [Termo de Abertura](docs/TermoDeAberturaV2.docx) | Objetivos, escopo, justificativa, público-alvo, equipe e cronograma |
+| [Especificação de Objetivos e Requisitos (EOR)](docs/EOR-TreinaMais-V2.docx) | Requisitos funcionais, regras de negócio e requisitos não funcionais |
+
+## Próximos passos
+- Implementar os requisitos pendentes: marcação de treino concluído (RF08), funcionamento offline com sincronização (RF09) e lembrete diário (RF12).
+- Aplicar o limite de 16 caracteres na senha (RN1.1) e alinhar a regra de repetições (RN4.2) entre a EOR e o código.
+- Concluir a migração do app para MVVM e adicionar uma camada de repositórios.
+- No backend, adotar migrações versionadas do banco (Flyway).
+
 ---
 
-## Especificação de Requisitos
-
-### Convenções
-- **Identificadores:** `RFxx` para Requisitos Funcionais, `RNFxx` para Requisitos Não Funcionais e `RNxx` para Regras de Negócio.
-- **Prioridades:**
-  - **Obrigatório:** Indispensável ao funcionamento do aplicativo e aos requisitos mínimos do projeto.
-  - **Desejável:** Importante, mas pode ser entregue em uma etapa posterior.
-  - **Opcional:** Complementar, implementado se houver tempo disponível.
-
----
-
-### Requisitos Funcionais (RF)
-
-| ID | Requisito | Prioridade |
-| :--- | :--- | :--- |
-| **Autenticação e Perfis** | | |
-| **RF01** | O sistema deve permitir cadastro e login com seleção de perfil (aluno ou professor). | Obrigatório |
-| **RF02** | O sistema deve autenticar o usuário e controlar o acesso conforme o perfil (aluno ou professor). | Obrigatório |
-| **Treinos e Exercícios** | | |
-| **RF03** | O professor deve poder criar, editar e excluir treinos (CRUD de Treino). | Obrigatório |
-| **RF04** | O professor deve poder adicionar, editar e remover exercícios de um treino, definindo séries, repetições e carga (CRUD de Exercício). | Obrigatório |
-| **RF05** | O professor deve poder pesquisar exercícios em uma base de dados externa (API) e importar nome, instruções e GIF demonstrativo para o treino. | Obrigatório |
-| **RF06** | O professor deve poder associar um treino a um ou mais alunos. | Obrigatório |
-| **Execução e Acompanhamento** | | |
-| **RF07** | O aluno deve poder visualizar a lista de treinos a ele atribuídos. | Obrigatório |
-| **RF08** | O aluno deve poder marcar séries/exercícios ou o treino completo como concluído. | Desejável |
-| **RF10** | O aluno deve poder registrar foto de evolução física utilizando a câmera do dispositivo. | Obrigatório |
-| **RF11** | O sistema deve permitir o registro de avaliação física do aluno (peso, medidas) com histórico ao longo do tempo. | Desejável |
-| **RF12** | O sistema deve enviar notificação/lembrete do treino do dia. | Opcional |
-| **Dados e Integração** | | |
-| **RF09** | O sistema deve sincronizar a base de dados local com o servidor remoto, mantendo os dados disponíveis offline. | Obrigatório |
-
----
-
-### Requisitos Não Funcionais (RNF)
-
-| ID | Categoria | Requisito | Prioridade |
-| :--- | :--- | :--- | :--- |
-| **RNF01** | Desempenho | A sincronização de dados deve ocorrer em segundo plano, sem bloquear a interface do usuário. | Obrigatório |
-| **RNF02** | Disponibilidade Offline | O aplicativo deve permanecer funcional offline, sincronizando os dados pendentes assim que a conexão for reestabelecida. | Obrigatório |
-| **RNF03** | Segurança | Senhas armazenadas com hash; autenticação via token de sessão; permissão de câmera solicitada apenas no momento do uso. | Obrigatório |
-| **RNF04** | Compatibilidade | O aplicativo deve ser compatível com a plataforma Android, a partir de uma versão mínima a ser definida pela equipe. | Obrigatório |
-| **RNF05** | Usabilidade | Interface simples e objetiva, adequada ao uso rápido dentro do ambiente de academia. | Desejável |
-
----
-
-### Regras de Negócio (RN)
-
-| ID | Regra |
-| :--- | :--- |
-| **RN01** | Somente usuários com perfil "professor" podem criar, editar ou excluir treinos e exercícios. |
-| **RN02** | Um aluno só pode visualizar e executar treinos que estejam associados a ele. |
-| **RN03** | Um treino só pode ser salvo se tiver pelo menos 1 exercício cadastrado. |
-| **RN04** | Todo exercício de um treino deve ter série e repetição maiores que zero. |
-| **RN05** | Um professor só pode editar ou excluir treinos criados por ele mesmo. |
-| **RN06** | O aluno pode marcar um treino como concluído, mas não pode alterar sua estrutura (exercícios, séries, repetições). |
-| **RN07** | Cada foto de evolução física fica vinculada exclusivamente ao aluno que a capturou. |
-| **RN08** | Alterações feitas offline só são consideradas confirmadas após sincronização bem-sucedida com o servidor remoto. |
-| **RN09** | O e-mail de cadastro deve ser único por usuário no sistema. |
-| **RN10** | Cada aluno fica vinculado a um único professor por vez; essa vinculação pode ser alterada posteriormente, tanto pelo professor quanto pelo aluno. |
-
----
-
-## Rastreabilidade com os Requisitos Mínimos do Projeto
-
-| Requisito Mínimo do Projeto Integrador | Atendido Por |
-| :--- | :--- |
-| **Mínimo de 6 telas funcionais com navegação estruturada** | Seção "Telas previstas" (Login/Cadastro, Home do Aluno, Detalhe do Treino, Home do Professor, Criar/Editar Treino, Perfil/Configurações e Evolução Física) |
-| **CRUD completo em pelo menos 2 entidades** | `RF03` (Treino) e `RF04` (Exercício) |
-| **Consumo de pelo menos 1 serviço ou API externa relevante** | `RF05` |
-| **Repositório Git com histórico de contribuições da equipe** | Repositório no GitHub com commits de todos os integrantes |
-| **Autenticação com pelo menos 2 perfis de usuário distintos** | `RF01`, `RF02`, `RN01`, `RN02` (aluno e professor) |
-| **Persistência local e remota com sincronização de dados** | `RF09`, `RNF01`, `RNF02`, `RN08` |
-| **Uso de pelo menos 1 recurso nativo do dispositivo** | `RF10` (câmera) |
-| **Pacote instalável (APK ou AAB) em dispositivo físico** | `RNF04` e seção "Escopo" |
-
----
-
-## Premissas e Pendências
-
-1. **Servidor Remoto:** O `RF09` exige um backend gratuito para persistência e sincronização (ex: Firebase), ainda a ser definido. A escolha afetará os requisitos `RF01`, `RF02` e `RNF03`.
-2. **API Externa:** A API de exercícios do `RF05` precisa ser escolhida e confirmada; o projeto depende da sua disponibilidade e estabilidade.
-3. **Versão Mínima do Android:** A versão mínima do `RNF04` deve ser definida pela equipe.
-4. **Permissão de Câmera:** O `RF10` pressupõe que o usuário conceda a permissão de acesso à câmera quando solicitada.
-5. **Restrições:** Prazo limitado ao semestre letivo, equipe de quatro integrantes e uso obrigatório de serviços e APIs gratuitos.
-6. **Levantamento de Requisitos:** Os requisitos foram levantados por brainstorming em equipe; o documento deve ser atualizado caso sejam realizadas entrevistas com professores de educação física.
+Claude Code foi utilizado em auxílio à produção de códigos e documentação.

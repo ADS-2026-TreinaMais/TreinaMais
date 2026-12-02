@@ -14,7 +14,7 @@
         android:theme="@style/TreinaMaisTheme">
 
         <activity
-            android:name=".view.MainActivity"
+            android:name=".view.common.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,43 +23,46 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".view.CadastroActivity"
+            android:name=".view.common.CadastroActivity"
             android:exported="false" />
         <activity
-            android:name=".view.PainelProfessorActivity"
+            android:name=".view.professor.PainelProfessorActivity"
             android:exported="false" />
         <activity
-            android:name=".view.PainelAlunoActivity"
+            android:name=".view.aluno.PainelAlunoActivity"
             android:exported="false" />
         <activity
-            android:name=".view.PerfilActivity"
+            android:name=".view.common.PerfilActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".view.ProfLista"
+            android:name=".view.aluno.ProfLista"
             android:exported="false"/>
         <activity
-            android:name=".view.AtribuicaoActivity"
+            android:name=".view.professor.AtribuicaoActivity"
             android:exported="false" />
         <activity
-            android:name=".view.CatalogoExerciciosActivity"
+            android:name=".view.professor.DetalheAlunoActivity"
             android:exported="false" />
         <activity
-            android:name=".view.FormTreinoActivity"
+            android:name=".view.catalogo.CatalogoExerciciosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".view.treino.FormTreinoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".view.DetalheTreinoActivity"
+            android:name=".view.treino.DetalheTreinoActivity"
             android:exported="false" />
         <activity
-            android:name=".view.ProgressoActivity"
+            android:name=".view.progresso.ProgressoActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".view.HistoricoProgressoActivity"
+            android:name=".view.progresso.HistoricoProgressoActivity"
             android:exported="false" />
         <activity
-            android:name=".view.DetalheProgressoActivity"
+            android:name=".view.progresso.DetalheProgressoActivity"
             android:exported="false" />
 
         <!-- Permite que o app de câmera grave a foto de progresso no cache do app -->

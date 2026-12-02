@@ -10,7 +10,7 @@
     android:paddingStart="24dp"
     android:paddingTop="16dp"
     android:paddingEnd="24dp"
-    tools:context=".view.HistoricoProgressoActivity"
+    tools:context=".view.progresso.HistoricoProgressoActivity"
     tools:ignore="HardcodedText">
 
     <!-- Cabeçalho -->

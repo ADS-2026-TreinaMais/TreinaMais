@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "com.pucgo.edu.treinamais"
+    namespace = "pucgoedu.treinamais"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.pucgo.edu.treinamais"
+        applicationId = "pucgoedu.treinamais"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.google.material)
     implementation(libs.constraintlayout)
     implementation(libs.recyclerview)
+    implementation(libs.lifecycle.viewmodel)
+    implementation(libs.lifecycle.livedata)
 
     implementation(libs.room.runtime)
     annotationProcessor(libs.room.compiler)

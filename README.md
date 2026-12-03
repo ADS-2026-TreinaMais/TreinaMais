@@ -72,7 +72,7 @@ Aplicativo nativo exclusivamente para **Android**.
 
 ## Situação dos requisitos
 
-Os requisitos estão especificados na [EOR](docs/EOR-TreinaMais-V2.docx).
+Os requisitos estão especificados na [EOR](Docs e Entrega/EOR-TreinaMais-V2.docx).
 
 ### Requisitos funcionais
 
@@ -209,8 +209,8 @@ cd backend && ./mvnw test            # backend
 
 | Documento | Descrição |
 |---|---|
-| [Termo de Abertura](docs/TermoDeAberturaV2.docx) | Objetivos, escopo, justificativa, público-alvo, equipe e cronograma |
-| [Especificação de Objetivos e Requisitos (EOR)](docs/EOR-TreinaMais-V2.docx) | Requisitos funcionais, regras de negócio e requisitos não funcionais |
+| [Termo de Abertura](Docs e Entrega/TermoDeAberturaV2.docx) | Objetivos, escopo, justificativa, público-alvo, equipe e cronograma |
+| [Especificação de Objetivos e Requisitos (EOR)](Docs e Entrega/EOR-TreinaMais-V2.docx) | Requisitos funcionais, regras de negócio e requisitos não funcionais |
 
 ## Próximos passos
 - Implementar os requisitos pendentes: marcação de treino concluído (RF08), funcionamento offline com sincronização (RF09) e lembrete diário (RF12).
